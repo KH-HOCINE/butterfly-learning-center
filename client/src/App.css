@@ -131,3 +131,32 @@
     padding: 1rem;
   }
 }
+/* ===== Titre qui s'écrit tout seul ===== */
+.typewriter-title {
+  position: relative;
+}
+
+.typewriter-ghost {
+  visibility: hidden;
+}
+
+.typewriter-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.05em;
+  background: #ec4899;
+  animation: typewriter-blink 0.9s steps(1) infinite;
+}
+
+@keyframes typewriter-blink {
+  50% { opacity: 0; }
+}
