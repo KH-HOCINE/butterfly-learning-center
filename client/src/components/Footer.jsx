@@ -21,7 +21,7 @@ const Footer = () => {
           <h4>Contact & Localisation</h4>
           <p>
             <a 
-              href="https://www.google.com/maps/search/?api=1&query=Boulevard+du+nord+Tizi+Ouzou+Algeria+15000" 
+              href="https://maps.app.goo.gl/95EyL1g1FU73ozhw9" 
               target="_blank" 
               rel="noopener noreferrer"
               style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
