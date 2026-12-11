@@ -1,7 +1,7 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
 import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import NoticeModal from './NoticeModal';
 import './NoticesBoard.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -9,7 +9,8 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const NoticesBoard = () => {
   const [notices, setNotices] = useState([]);
   const scrollRef = useRef(null);
-  const navigate = useNavigate();
+  const [selectedNotice, setSelectedNotice] = useState(null);
+  const closeModal = useCallback(() => setSelectedNotice(null), []);
 
   useEffect(() => {
     axios.get(`${API_URL}/api/notices`)
@@ -54,7 +55,10 @@ const NoticesBoard = () => {
                     <div 
                       key={notice._id} 
                       className={`notice-card ${notice.category ? notice.category.toLowerCase() : 'information'}`}
-                      onClick={() => navigate(`/notice/${notice._id}`)}
+                      onClick={() => setSelectedNotice(notice)}
+                      onKeyDown={(e) => e.key === 'Enter' && setSelectedNotice(notice)}
+                      role="button"
+                      tabIndex={0}
                       style={{ cursor: 'pointer' }}
                     >
                       <div className="notice-header">
@@ -89,6 +93,8 @@ const NoticesBoard = () => {
           )}
         </div>
       </div>
+
+      {selectedNotice && <NoticeModal notice={selectedNotice} onClose={closeModal} />}
     </section>
   );
 };
