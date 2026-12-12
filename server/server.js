@@ -9,6 +9,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Route légère pour le moniteur (ne touche pas à la base de données)
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
+
 // Rendre le dossier 'uploads' accessible publiquement
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
