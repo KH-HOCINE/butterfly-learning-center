@@ -1,9 +1,40 @@
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { Star, Send, PlusCircle, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  Star,
+  Send,
+  PlusCircle,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  MessageSquare,
+  Heart,
+  ThumbsUp,
+  Quote,
+  Smile,
+  Mail,
+} from 'lucide-react';
 import './Reviews.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+// Icônes décoratives du fond : position (en %), taille (px), rotation (deg) et délai d'animation (s)
+const BG_ICONS = [
+  { Icon: Star,          top: 6,  left: 5,  size: 46, rot: -15, delay: 0 },
+  { Icon: MessageCircle, top: 12, left: 88, size: 56, rot: 12,  delay: 1 },
+  { Icon: Heart,         top: 30, left: 3,  size: 38, rot: 10,  delay: 2 },
+  { Icon: Quote,         top: 28, left: 93, size: 48, rot: -8,  delay: 0.5 },
+  { Icon: ThumbsUp,      top: 52, left: 6,  size: 50, rot: -12, delay: 1.5 },
+  { Icon: Smile,         top: 55, left: 91, size: 44, rot: 15,  delay: 2.5 },
+  { Icon: MessageSquare, top: 78, left: 4,  size: 54, rot: 8,   delay: 0.8 },
+  { Icon: Star,          top: 80, left: 90, size: 40, rot: 20,  delay: 1.8 },
+  { Icon: Mail,          top: 90, left: 18, size: 42, rot: -10, delay: 2.2 },
+  { Icon: Heart,         top: 92, left: 75, size: 36, rot: 14,  delay: 0.3 },
+  { Icon: Star,          top: 4,  left: 40, size: 30, rot: 10,  delay: 1.2 },
+  { Icon: MessageCircle, top: 5,  left: 68, size: 34, rot: -14, delay: 2.8 },
+  { Icon: Quote,         top: 94, left: 46, size: 40, rot: 6,   delay: 1.1 },
+];
 
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);
@@ -53,6 +84,24 @@ const Reviews = () => {
 
   return (
     <section className="reviews-section" id="reviews">
+      {/* Icônes décoratives en arrière-plan */}
+      <div className="reviews-bg-icons" aria-hidden="true">
+        {BG_ICONS.map(({ Icon, top, left, size, rot, delay }, i) => (
+          <span
+            key={i}
+            className="bg-icon"
+            style={{
+              top: `${top}%`,
+              left: `${left}%`,
+              '--rot': `${rot}deg`,
+              animationDelay: `${delay}s`,
+            }}
+          >
+            <Icon size={size} strokeWidth={1.5} />
+          </span>
+        ))}
+      </div>
+
       <div className="reviews-container">
         <h2>Témoignages </h2>
         <p className="section-subtitle">Découvrez les retours d'expérience des familles ou partagez le vôtre.</p>

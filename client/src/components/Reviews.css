@@ -1,4 +1,6 @@
 .reviews-section {
+  position: relative;
+  overflow: hidden; /* empêche les icônes de déborder de la section */
   max-width: 100%;
   width: 100%;
   margin: 4rem 0 0 0;
@@ -7,7 +9,46 @@
   text-align: center;
 }
 
+/* ===== Icônes décoratives du fond ===== */
+.reviews-bg-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none; /* les icônes ne gênent aucun clic */
+  user-select: none;
+}
+
+.bg-icon {
+  position: absolute;
+  display: block;
+  color: #ec4899;
+  opacity: 0.2;
+  transform: rotate(var(--rot, 0deg));
+  animation: bg-icon-float 7s ease-in-out infinite;
+}
+
+.bg-icon svg {
+  display: block;
+}
+
+@keyframes bg-icon-float {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 6deg));
+  }
+}
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  .bg-icon {
+    animation: none;
+  }
+}
+
 .reviews-container {
+  position: relative; /* passe au-dessus des icônes du fond */
   max-width: 1150px; /* Élargi légèrement pour loger parfaitement les deux cartes */
   margin: 0 auto;
 }
@@ -189,6 +230,11 @@
     min-width: 280px;
     max-width: 280px;
     padding: 1.75rem 1.25rem; /* Ajuste le padding interne de la carte */
+  }
+  /* Icônes du fond plus petites et plus discrètes sur mobile */
+  .bg-icon {
+    opacity: 0.14;
+    scale: 0.65;
   }
 }
 /* ===== Fenêtre « Ajouter un avis » ===== */
