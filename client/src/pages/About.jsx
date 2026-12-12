@@ -39,7 +39,7 @@ const About = () => {
             <div className="feature-card">
               <div className="feature-icon"><Users size={28} /></div>
               <h3>Équipe Dévouée</h3>
-              <p>Nos enseignants et notre personnel administratif, dont Madame Khelifa et Nedjma, sont là pour accompagner chaque élève avec écoute et bienveillance.</p>
+              <p>Nos enseignants et notre personnel administratif,sont là pour accompagner chaque élève avec écoute et bienveillance.</p>
             </div>
             
             <div className="feature-card">
