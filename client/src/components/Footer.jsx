@@ -18,23 +18,23 @@ const Footer = () => {
 
         {/* Colonne 2 : Localisation & Contact */}
         <div className="footer-col">
-          <h4>Contact & Localisation</h4>
-          <p>
-            <a 
-              href="https://maps.app.goo.gl/95EyL1g1FU73ozhw9" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
-            >
-              <MapPin size={16} /> Siège principal : Boulevard du nord, Tizi Ouzou, Algeria, 15000
-            </a>
-          </p>
+          <h4>Contact</h4>
+        
           <p>
             <a href="tel:0555805807" style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Phone size={16} /> 0555 80 58 07
             </a>
           </p>
-          <p><Mail size={16} /> butterflylearningcenter.2013@gmail.com</p>
+          <p>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=butterflylearningcenter.2013@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+            >
+              <Mail size={16} /> butterflylearningcenter.2013@gmail.com
+            </a>
+          </p>
         </div>
 
         {/* Colonne 3 : Réseaux Sociaux */}
@@ -65,6 +65,23 @@ const Footer = () => {
             >
               <FaTiktok size={18} />
             </a>
+          </div>
+        </div>
+
+        {/* Colonne 4 : Carte Google Maps */}
+        <div className="footer-col">
+          <h4>Localisation</h4>
+          <div className="footer-map">
+            <iframe
+              title="Localisation Butterfly Learning Center"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.1878949963375!2d4.0511887!3d36.7180484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128dc700115b112b%3A0x7eac73981d469aa4!2sButterfly%20Learning%20Center!5e0!3m2!1sfr!2sdz!4v1797085284318!5m2!1sfr!2sdz"
+              width="100%"
+              height="200"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            ></iframe>
           </div>
         </div>
       </div>
