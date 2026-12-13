@@ -20,14 +20,24 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // Import des routes
 const noticeRoutes = require('./routes/noticeRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 // Connexion des routes au serveur
 app.use('/api/notices', noticeRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/admin', adminRoutes);
+
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET manquant dans le fichier .env');
+  process.exit(1);
+}
 
 const PORT = process.env.PORT || 5000;
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('Connecté à MongoDB avec succès'))
+  .then(async () => {
+    console.log('Connecté à MongoDB avec succès');
+    await adminRoutes.ensureAdmin();
+  })
   .catch((err) => console.error('Erreur de connexion MongoDB :', err));
 
 app.listen(PORT, () => {

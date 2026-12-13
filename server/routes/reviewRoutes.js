@@ -1,8 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Review = require('../models/Review');
+const auth = require('../middleware/auth');
 
-// GET : Récupérer les avis des parents
+// GET : public
 router.get('/', async (req, res) => {
   try {
     const reviews = await Review.find().sort({ createdAt: -1 });
@@ -12,7 +13,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST : Ajouter un nouvel avis
+// POST : public (les parents peuvent laisser un avis)
 router.post('/', async (req, res) => {
   try {
     const { parentName, comment, rating } = req.body;
@@ -24,9 +25,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-
-// DELETE : Supprimer un avis
-router.delete('/:id', async (req, res) => {
+// DELETE : réservé à l'admin
+router.delete('/:id', auth, async (req, res) => {
   try {
     await Review.findByIdAndDelete(req.params.id);
     res.json({ message: 'Avis supprimé avec succès' });
