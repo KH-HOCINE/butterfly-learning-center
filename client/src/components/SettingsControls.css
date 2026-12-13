@@ -1,0 +1,124 @@
+.settings-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-menu {
+  position: relative;
+}
+
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid #fbcfe8;
+  border-radius: 50px;
+  background: #fdf2f8;
+  color: #db2777;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.settings-btn.icon-only {
+  width: 40px;
+  padding: 0;
+}
+
+.settings-btn:hover {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+}
+
+.settings-btn:focus-visible,
+.lang-option:focus-visible {
+  outline: 3px solid #f9a8d4;
+  outline-offset: 2px;
+}
+
+.lang-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 1100;
+  min-width: 150px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-option:hover {
+  background: #fdf2f8;
+  color: #db2777;
+}
+
+.lang-option.active {
+  background: #fce7f3;
+  color: #db2777;
+  font-weight: 700;
+}
+
+/* ===== Mode sombre ===== */
+[data-theme="dark"] .settings-btn {
+  background: #2a1f33;
+  border-color: #5b2a49;
+  color: #f9a8d4;
+}
+
+[data-theme="dark"] .settings-btn:hover {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .lang-list {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .lang-option {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .lang-option:hover {
+  background: #2a1f33;
+  color: #f9a8d4;
+}
+
+[data-theme="dark"] .lang-option.active {
+  background: #3b1f33;
+  color: #f9a8d4;
+}

@@ -1,0 +1,375 @@
+/* =====================================================
+   MODE SOMBRE  (activé par <html data-theme="dark">)
+   Palette : fond #0f172a, surfaces #1e293b, bordures #334155
+   ===================================================== */
+[data-theme="dark"] {
+  color-scheme: dark; /* champs de formulaire, listes déroulantes, scrollbars */
+}
+
+[data-theme="dark"] body {
+  background-color: #0f172a;
+  color: #cbd5e1;
+}
+
+/* ---------- Accueil / Hero ---------- */
+[data-theme="dark"] .home-page {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .hero-section {
+  background: linear-gradient(135deg, #1a1626 0%, #2a1a33 100%);
+  color: #e2e8f0;
+}
+[data-theme="dark"] .hero-badge {
+  background: #1e293b;
+  color: #f9a8d4;
+}
+[data-theme="dark"] .hero-content h1 { color: #f1f5f9; }
+[data-theme="dark"] .hero-content p { color: #cbd5e1; }
+[data-theme="dark"] .cta-secondary {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+[data-theme="dark"] .cta-secondary:hover {
+  background: #273449;
+  border-color: #64748b;
+}
+
+/* ---------- Header ---------- */
+[data-theme="dark"] .header {
+  background-color: #1e293b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .logo-text { color: #f472b6; }
+[data-theme="dark"] .nav-link { color: #e2e8f0; }
+[data-theme="dark"] .nav-link:hover { color: #f472b6; }
+[data-theme="dark"] .hamburger { color: #e2e8f0; }
+[data-theme="dark"] .nav-menu { background: #1e293b; }
+
+/* ---------- Footer ---------- */
+[data-theme="dark"] .footer {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+}
+[data-theme="dark"] .footer-container { border-bottom-color: #334155; }
+[data-theme="dark"] .footer-col h3,
+[data-theme="dark"] .footer-col h4 { color: #f472b6; }
+[data-theme="dark"] .footer-col p,
+[data-theme="dark"] .footer-col a { color: #cbd5e1; }
+[data-theme="dark"] .social-icons a {
+  background: #3b1f33;
+  color: #f9a8d4;
+}
+[data-theme="dark"] .social-icons a:hover {
+  background: #ec4899;
+  color: #ffffff;
+}
+[data-theme="dark"] .footer-bottom { color: #94a3b8; }
+[data-theme="dark"] .footer-map iframe {
+  filter: invert(90%) hue-rotate(180deg); /* carte Google Maps assombrie */
+}
+
+/* ---------- Annonces ---------- */
+[data-theme="dark"] .section-subtitle { color: #94a3b8; }
+[data-theme="dark"] .scroll-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f472b6;
+}
+[data-theme="dark"] .scroll-btn:hover {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+}
+[data-theme="dark"] .notice-card {
+  --notice-accent: #f472b6;
+  --notice-accent-soft: rgba(236, 72, 153, 0.18);
+  background: #1e293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 20px -14px rgba(0, 0, 0, 0.6);
+}
+[data-theme="dark"] .notice-card.urgent {
+  --notice-accent: #f87171;
+  --notice-accent-soft: rgba(239, 68, 68, 0.2);
+}
+[data-theme="dark"] .notice-card.inscription {
+  --notice-accent: #34d399;
+  --notice-accent-soft: rgba(16, 185, 129, 0.2);
+}
+[data-theme="dark"] .notice-card h3 { color: #f1f5f9; }
+[data-theme="dark"] .notice-card p { color: #cbd5e1; }
+[data-theme="dark"] .notice-date { color: #94a3b8; }
+[data-theme="dark"] .no-notices {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+/* ---------- Fenêtre d'annonce ---------- */
+[data-theme="dark"] .notice-modal {
+  --notice-accent: #f472b6;
+  --notice-accent-soft: rgba(236, 72, 153, 0.18);
+  background: #1e293b;
+}
+[data-theme="dark"] .notice-modal.urgent {
+  --notice-accent: #f87171;
+  --notice-accent-soft: rgba(239, 68, 68, 0.2);
+}
+[data-theme="dark"] .notice-modal.inscription {
+  --notice-accent: #34d399;
+  --notice-accent-soft: rgba(16, 185, 129, 0.2);
+}
+[data-theme="dark"] .notice-modal-title { color: #f1f5f9; }
+[data-theme="dark"] .notice-modal-content { color: #cbd5e1; }
+[data-theme="dark"] .notice-modal-date { color: #94a3b8; }
+[data-theme="dark"] .notice-modal-media { background: #0f172a; }
+[data-theme="dark"] .notice-modal-close {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+/* ---------- Témoignages ---------- */
+[data-theme="dark"] .reviews-section { background-color: #1a1426; }
+[data-theme="dark"] .bg-icon { opacity: 0.12; }
+[data-theme="dark"] .review-card {
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+[data-theme="dark"] .review-comment { color: #e2e8f0; }
+[data-theme="dark"] .review-author { color: #f472b6; }
+[data-theme="dark"] .no-reviews { color: #94a3b8; }
+[data-theme="dark"] .review-success-msg {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .parent-review-modal { background: #1e293b; }
+[data-theme="dark"] .parent-review-modal h3 { color: #f1f5f9; }
+[data-theme="dark"] .modal-close-x { color: #94a3b8; }
+[data-theme="dark"] .modal-close-x:hover {
+  background: #3b1f33;
+  color: #f9a8d4;
+}
+[data-theme="dark"] .parent-review-modal input,
+[data-theme="dark"] .parent-review-modal select,
+[data-theme="dark"] .parent-review-modal textarea {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .parent-review-modal input:focus,
+[data-theme="dark"] .parent-review-modal select:focus,
+[data-theme="dark"] .parent-review-modal textarea:focus {
+  background: #0f172a;
+  border-color: #ec4899;
+}
+
+/* ---------- À propos ---------- */
+[data-theme="dark"] .about-page { background-color: #0f172a; }
+[data-theme="dark"] .about-header h1 { color: #f1f5f9; }
+[data-theme="dark"] .about-subtitle { color: #94a3b8; }
+[data-theme="dark"] .about-section h2 { color: #f472b6; }
+[data-theme="dark"] .about-section h2::after { background-color: #9d174d; }
+[data-theme="dark"] .about-section p { color: #cbd5e1; }
+[data-theme="dark"] .feature-card {
+  background: #1e293b;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-top-color: #9d174d;
+}
+[data-theme="dark"] .feature-card:hover { border-top-color: #ec4899; }
+[data-theme="dark"] .feature-icon {
+  background-color: rgba(236, 72, 153, 0.15);
+  color: #f472b6;
+}
+[data-theme="dark"] .feature-card h3 { color: #f1f5f9; }
+[data-theme="dark"] .feature-card p { color: #94a3b8; }
+
+/* ---------- Détail d'une annonce ---------- */
+[data-theme="dark"] .notice-detail-page { background-color: #0f172a; }
+[data-theme="dark"] .notice-detail-page .back-home-btn { color: #cbd5e1; }
+[data-theme="dark"] .notice-detail-page .back-home-btn:hover { color: #f472b6; }
+[data-theme="dark"] .notice-full-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+[data-theme="dark"] .notice-badge-cat {
+  background: rgba(236, 72, 153, 0.18);
+  color: #f9a8d4;
+}
+[data-theme="dark"] .notice-full-date { color: #94a3b8; }
+[data-theme="dark"] .notice-full-card h1 { color: #f1f5f9; }
+[data-theme="dark"] .notice-full-content p { color: #cbd5e1; }
+[data-theme="dark"] .notice-full-image-wrapper { background: #0f172a; }
+[data-theme="dark"] .notice-status-box { color: #94a3b8; }
+[data-theme="dark"] .notice-status-box.error { color: #f87171; }
+
+/* ---------- Connexion admin ---------- */
+[data-theme="dark"] .login-page {
+  background: linear-gradient(135deg, #1a1626 0%, #2a1a33 50%, #1f1426 100%);
+}
+[data-theme="dark"] .login-card {
+  background: #1e293b;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+}
+[data-theme="dark"] .login-back { color: #94a3b8; }
+[data-theme="dark"] .login-back:hover { color: #f472b6; }
+[data-theme="dark"] .login-mobile-logo { background: #2a1f33; }
+[data-theme="dark"] .login-form-panel h1 { color: #f1f5f9; }
+[data-theme="dark"] .login-subtitle { color: #94a3b8; }
+[data-theme="dark"] .login-modern-form label { color: #cbd5e1; }
+[data-theme="dark"] .login-input-wrap input {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .login-input-wrap input:focus {
+  background: #0f172a;
+  border-color: #ec4899;
+}
+[data-theme="dark"] .login-input-wrap.has-error input {
+  background: #2a1517;
+  border-color: #ef4444;
+}
+[data-theme="dark"] .login-toggle:hover { background: #2a1f33; }
+[data-theme="dark"] .login-error {
+  background: #2a1517;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+/* ---------- Pages d'administration (AdminPage.css / AdminSidebar.css) ---------- */
+[data-theme="dark"] .admin-page { background-color: #0f172a; }
+[data-theme="dark"] .admin-top-bar {
+  background: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .admin-login-box,
+[data-theme="dark"] .admin-dashboard,
+[data-theme="dark"] .admin-sidebar,
+[data-theme="dark"] .admin-content {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .admin-form,
+[data-theme="dark"] .manage-item {
+  background: #0f172a;
+  border-color: #334155;
+}
+[data-theme="dark"] .admin-form { border-top-color: #ec4899; }
+[data-theme="dark"] .admin-header-title { border-bottom-color: #334155; }
+[data-theme="dark"] .admin-header-title h2,
+[data-theme="dark"] .admin-login-box h2,
+[data-theme="dark"] .admin-form h3,
+[data-theme="dark"] .management-section h3,
+[data-theme="dark"] .admin-sidebar-brand { color: #f1f5f9; }
+[data-theme="dark"] .admin-sidebar-brand { border-bottom-color: #334155; }
+[data-theme="dark"] .login-form input,
+[data-theme="dark"] .admin-form input,
+[data-theme="dark"] .admin-form textarea,
+[data-theme="dark"] .admin-form select {
+  background: #0f172a;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .admin-success {
+  background: rgba(236, 72, 153, 0.15);
+  color: #f9a8d4;
+}
+[data-theme="dark"] .sidebar-btn { color: #cbd5e1; }
+[data-theme="dark"] .sidebar-btn:hover {
+  background: #2a1f33;
+  color: #f9a8d4;
+}
+[data-theme="dark"] .sidebar-btn.active {
+  background: #ec4899;
+  color: #ffffff;
+}
+[data-theme="dark"] .sidebar-logout { border-top-color: #334155; }
+[data-theme="dark"] .delete-btn {
+  background: #3b1519;
+  color: #f87171;
+}
+[data-theme="dark"] .delete-btn:hover { background: #4c1d22; }
+
+
+/* =====================================================
+   ARABE : sens d'écriture droite → gauche (<html dir="rtl">)
+   ===================================================== */
+[dir="rtl"] body {
+  font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+}
+
+/* Header */
+[dir="rtl"] .nav-menu {
+  margin-left: 2rem;
+  margin-right: auto;
+}
+@media (max-width: 768px) {
+  [dir="rtl"] .nav-menu { margin: 0; }
+}
+
+/* Hero */
+[dir="rtl"] .hero-content {
+  text-align: right;
+  padding: 4rem 4rem 4rem 2rem;
+}
+@media (max-width: 968px) {
+  [dir="rtl"] .hero-content {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+}
+
+/* Flèches « retour » : inversées dans le sens de lecture */
+[dir="rtl"] .back-home-btn svg,
+[dir="rtl"] .login-back svg {
+  transform: scaleX(-1);
+}
+
+/* Annonces */
+[dir="rtl"] .notice-card,
+[dir="rtl"] .notice-modal,
+[dir="rtl"] .review-card,
+[dir="rtl"] .parent-review-modal {
+  text-align: right;
+}
+[dir="rtl"] .review-author { text-align: left; }
+[dir="rtl"] .notice-modal-close {
+  right: auto;
+  left: 0.75rem;
+}
+[dir="rtl"] .notice-modal-header {
+  padding-right: 0;
+  padding-left: 2.5rem;
+}
+[dir="rtl"] .modal-close-x {
+  right: auto;
+  left: 0.75rem;
+}
+
+/* À propos : le texte justifié se lit mieux aligné en arabe */
+[dir="rtl"] .about-section h2::after {
+  left: auto;
+  right: 0;
+}
+
+/* Connexion admin */
+[dir="rtl"] .login-input-icon {
+  left: auto;
+  right: 14px;
+}
+[dir="rtl"] .login-input-wrap input {
+  padding: 0.9rem 2.75rem 0.9rem 3rem;
+}
+[dir="rtl"] .login-toggle {
+  right: auto;
+  left: 8px;
+}
+
+/* Barre latérale admin */
+[dir="rtl"] .sidebar-btn { text-align: right; }
+[dir="rtl"] .sidebar-count {
+  margin-left: 0;
+  margin-right: auto;
+}

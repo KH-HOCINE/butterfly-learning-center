@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Eye, EyeOff, ArrowLeft, ShieldCheck, AlertCircle } from 'lucide-react';
 import logoImage from '../assets/logo.png';
+import { useSettings } from '../context/SettingsContext';
 import './AdminLogin.css';
 
 const AdminLogin = ({ password, setPassword, onSubmit, errorMsg, loading }) => {
+  const { t } = useSettings();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -17,9 +19,9 @@ const AdminLogin = ({ password, setPassword, onSubmit, errorMsg, loading }) => {
           <div className="login-aside-inner">
             <img src={logoImage} alt="Logo Butterfly" className="login-aside-logo" />
             <h2>Butterfly Learning Center</h2>
-            <p>Gérez vos annonces et les avis des parents en toute simplicité.</p>
+            <p>{t('login.aside')}</p>
             <div className="login-aside-badge">
-              <ShieldCheck size={16} /> Espace sécurisé
+              <ShieldCheck size={16} /> {t('login.badge')}
             </div>
           </div>
         </aside>
@@ -27,22 +29,22 @@ const AdminLogin = ({ password, setPassword, onSubmit, errorMsg, loading }) => {
         {/* Formulaire */}
         <section className="login-form-panel">
           <Link to="/" className="login-back">
-            <ArrowLeft size={16} /> Retour au site
+            <ArrowLeft size={16} /> {t('login.back')}
           </Link>
 
           <img src={logoImage} alt="" className="login-mobile-logo" />
 
-          <h1>Bon retour 👋</h1>
-          <p className="login-subtitle">Connectez-vous pour accéder à l'administration.</p>
+          <h1>{t('login.title')}</h1>
+          <p className="login-subtitle">{t('login.subtitle')}</p>
 
           <form onSubmit={onSubmit} className="login-modern-form">
-            <label htmlFor="admin-password">Mot de passe</label>
+            <label htmlFor="admin-password">{t('login.label')}</label>
             <div className={`login-input-wrap ${errorMsg ? 'has-error' : ''}`}>
               <Lock size={18} className="login-input-icon" />
               <input
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Entrez votre mot de passe"
+                placeholder={t('login.placeholder')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
@@ -53,7 +55,7 @@ const AdminLogin = ({ password, setPassword, onSubmit, errorMsg, loading }) => {
                 type="button"
                 className="login-toggle"
                 onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                aria-label={showPassword ? t('login.hide') : t('login.show')}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -66,7 +68,7 @@ const AdminLogin = ({ password, setPassword, onSubmit, errorMsg, loading }) => {
             )}
 
             <button type="submit" className="login-submit" disabled={loading}>
-              {loading ? <span className="login-spinner" /> : 'Se connecter'}
+              {loading ? <span className="login-spinner" /> : t('login.submit')}
             </button>
           </form>
         </section>

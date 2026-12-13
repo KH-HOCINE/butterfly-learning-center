@@ -15,6 +15,7 @@ import {
   Smile,
   Mail,
 } from 'lucide-react';
+import { useSettings } from '../context/SettingsContext';
 import './Reviews.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -37,6 +38,7 @@ const BG_ICONS = [
 ];
 
 const Reviews = () => {
+  const { t } = useSettings();
   const [reviews, setReviews] = useState([]);
   const [newReview, setNewReview] = useState({ parentName: '', comment: '', rating: 5 });
   const [msg, setMsg] = useState('');
@@ -72,13 +74,13 @@ const Reviews = () => {
     e.preventDefault();
     try {
       await axios.post(`${API_URL}/api/reviews`, newReview);
-      setMsg('Merci ! Votre avis a été publié avec succès.');
+      setMsg(t('reviews.success'));
       setNewReview({ parentName: '', comment: '', rating: 5 });
       fetchReviews();
       setIsModalOpen(false);
       setTimeout(() => setMsg(''), 4000);
     } catch (err) {
-      setMsg("Erreur lors de l'envoi de l'avis.");
+      setMsg(t('reviews.error'));
     }
   };
 
@@ -103,14 +105,14 @@ const Reviews = () => {
       </div>
 
       <div className="reviews-container">
-        <h2>Témoignages </h2>
-        <p className="section-subtitle">Découvrez les retours d'expérience des familles ou partagez le vôtre.</p>
+        <h2>{t('reviews.title')}</h2>
+        <p className="section-subtitle">{t('reviews.subtitle')}</p>
 
         {msg && <p className="review-success-msg">{msg}</p>}
 
         <div className="review-action-bar">
           <button className="open-modal-btn" onClick={() => setIsModalOpen(true)}>
-            <PlusCircle size={18} /> Ajouter un avis
+            <PlusCircle size={18} /> {t('reviews.add')}
           </button>
         </div>
 
@@ -120,11 +122,11 @@ const Reviews = () => {
               <button type="button" className="modal-close-x" onClick={() => setIsModalOpen(false)}>
                 <X size={20} />
               </button>
-              <h3>Partagez votre expérience</h3>
+              <h3>{t('reviews.share')}</h3>
               <div className="form-row">
                 <input 
                   type="text" 
-                  placeholder="Votre nom / Prénom " 
+                  placeholder={t('reviews.namePh')} 
                   value={newReview.parentName} 
                   onChange={(e) => setNewReview({ ...newReview, parentName: e.target.value })} 
                   required 
@@ -141,19 +143,19 @@ const Reviews = () => {
                 </select>
               </div>
               <textarea 
-                placeholder="Votre commentaire sur l'école..." 
+                placeholder={t('reviews.commentPh')} 
                 value={newReview.comment} 
                 onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })} 
                 required 
               />
-              <button type="submit" className="submit-review-btn"><Send size={16} /> Envoyer mon avis</button>
+              <button type="submit" className="submit-review-btn"><Send size={16} /> {t('reviews.send')}</button>
             </form>
           </div>
         )}
 
         <div className="reviews-carousel-wrapper">
           {reviews.length > 0 && (
-            <button onClick={() => scroll('left')} className="scroll-btn scroll-btn-left" title="Précédent">
+            <button onClick={() => scroll('left')} className="scroll-btn scroll-btn-left" title={t('notices.prev')}>
               <ChevronLeft size={24} />
             </button>
           )}
@@ -187,14 +189,14 @@ const Reviews = () => {
                     );
                   })
                 ) : (
-                  <p className="no-reviews">Aucun avis pour le moment. Soyez le premier à en laisser un !</p>
+                  <p className="no-reviews">{t('reviews.none')}</p>
                 )}
               </div>
             </div>
           </div>
 
           {reviews.length > 0 && (
-            <button onClick={() => scroll('right')} className="scroll-btn scroll-btn-right" title="Suivant">
+            <button onClick={() => scroll('right')} className="scroll-btn scroll-btn-right" title={t('notices.next')}>
               <ChevronRight size={24} />
             </button>
           )}

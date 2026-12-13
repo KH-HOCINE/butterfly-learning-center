@@ -4,11 +4,13 @@ import axios from 'axios';
 import { ArrowLeft, Calendar, Tag, AlertCircle } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { useSettings } from '../context/SettingsContext';
 import './NoticeDetail.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const NoticeDetail = () => {
+  const { t, tCategory, formatDate } = useSettings();
   const { id } = useParams();
   const [notice, setNotice] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -33,24 +35,24 @@ const NoticeDetail = () => {
       
       <main className="notice-detail-container">
         <Link to="/" className="back-home-btn">
-          <ArrowLeft size={18} /> Retour à l'accueil
+          <ArrowLeft size={18} /> {t('detail.back')}
         </Link>
 
         {loading ? (
-          <div className="notice-status-box">Chargement de l'annonce...</div>
+          <div className="notice-status-box">{t('detail.loading')}</div>
         ) : error || !notice ? (
           <div className="notice-status-box error">
             <AlertCircle size={24} />
-            <p>Impossible de charger cette annonce ou elle n'existe plus.</p>
+            <p>{t('detail.error')}</p>
           </div>
         ) : (
           <article className="notice-full-card">
             <div className="notice-full-header">
               <span className={`notice-badge-cat ${notice.category ? notice.category.toLowerCase() : 'information'}`}>
-                <Tag size={14} /> {notice.category || 'Information'}
+                <Tag size={14} /> {tCategory(notice.category)}
               </span>
               <span className="notice-full-date">
-                <Calendar size={14} /> {new Date(notice.createdAt).toLocaleDateString()}
+                <Calendar size={14} /> {formatDate(notice.createdAt)}
               </span>
             </div>
 

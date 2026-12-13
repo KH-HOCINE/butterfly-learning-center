@@ -1,24 +1,23 @@
 import React from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { FaFacebook, FaInstagram, FaTiktok } from 'react-icons/fa';
+import { useSettings } from '../context/SettingsContext';
 import './Footer.css';
 
 const Footer = () => {
+  const { t } = useSettings();
   return (
     <footer className="footer" id="footer">
       <div className="footer-container">
         {/* Colonne 1 : Infos & Logo */}
         <div className="footer-col">
           <h3>Butterfly Learning Center 🦋 </h3>
-          <p>
-            École de langues et de formations professionnelles pour enfants et adultes. 
-            Développez vos compétences et évoluez avec confiance.
-          </p>
+          <p>{t('footer.about')}</p>
         </div>
 
         {/* Colonne 2 : Localisation & Contact */}
         <div className="footer-col">
-          <h4>Contact</h4>
+          <h4>{t('footer.contact')}</h4>
         
           <p>
             <a href="tel:0555805807" style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -39,7 +38,7 @@ const Footer = () => {
 
         {/* Colonne 3 : Réseaux Sociaux */}
         <div className="footer-col">
-          <h4>Suivez-nous</h4>
+          <h4>{t('footer.follow')}</h4>
           <div className="social-icons">
             <a 
               href="https://www.facebook.com/ButterflyLearningCenter?locale=fr_FR" 
@@ -70,10 +69,10 @@ const Footer = () => {
 
         {/* Colonne 4 : Carte Google Maps */}
         <div className="footer-col">
-          <h4>Localisation</h4>
+          <h4>{t('footer.location')}</h4>
           <div className="footer-map">
             <iframe
-              title="Localisation Butterfly Learning Center"
+              title={t('footer.mapTitle')}
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.1878949963375!2d4.0511887!3d36.7180484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128dc700115b112b%3A0x7eac73981d469aa4!2sButterfly%20Learning%20Center!5e0!3m2!1sfr!2sdz!4v1797085284318!5m2!1sfr!2sdz"
               width="100%"
               height="200"
@@ -87,7 +86,7 @@ const Footer = () => {
       </div>
       
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Butterfly Learning Center. Tous droits réservés.</p>
+        <p>&copy; {new Date().getFullYear()} Butterfly Learning Center. {t('footer.rights')}</p>
       </div>
     </footer>
   );

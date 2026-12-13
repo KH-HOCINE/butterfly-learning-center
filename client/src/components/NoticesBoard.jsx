@@ -2,11 +2,13 @@ import React, { useCallback, useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import NoticeModal from './NoticeModal';
+import { useSettings } from '../context/SettingsContext';
 import './NoticesBoard.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const NoticesBoard = () => {
+  const { t, tCategory, formatDate } = useSettings();
   const [notices, setNotices] = useState([]);
   const scrollRef = useRef(null);
   const [selectedNotice, setSelectedNotice] = useState(null);
@@ -36,13 +38,13 @@ const NoticesBoard = () => {
     <section className="notices-section" id="notices">
       <div className="notices-container">
         <div className="notices-title-wrapper">
-          <h2>Actualités & Événements</h2>
+          <h2>{t('notices.title')}</h2>
         </div>
-        <p className="section-subtitle">Restez informés des actualités et des événements de l'école.</p>
+        <p className="section-subtitle">{t('notices.subtitle')}</p>
         
         <div className="notices-carousel-wrapper">
           {notices.length > 0 && (
-            <button onClick={() => scroll('left')} className="scroll-btn scroll-btn-left" title="Précédent">
+            <button onClick={() => scroll('left')} className="scroll-btn scroll-btn-left" title={t('notices.prev')}>
               <ChevronLeft size={24} />
             </button>
           )}
@@ -62,16 +64,16 @@ const NoticesBoard = () => {
                       style={{ cursor: 'pointer' }}
                     >
                       <div className="notice-header">
-                        <span className="notice-category">{notice.category || 'Information'}</span>
-                        <span className="notice-date">{new Date(notice.createdAt).toLocaleDateString()}</span>
+                        <span className="notice-category">{tCategory(notice.category)}</span>
+                        <span className="notice-date">{formatDate(notice.createdAt)}</span>
                       </div>
                       {notice.title && <h3>{notice.title}</h3>}
                       {notice.content && <p>{notice.content.substring(0, 100)}...</p>}
                       {notice.imageUrl && (
                         <div className="notice-image-container">
                           {/* Force l'URL en HTTPS */}
-                          <img src={notice.imageUrl.replace('http://', 'https://')} alt="Annonce illustration" className="notice-img" />
-                          <div className="image-overlay-hint">Cliquez pour lire plus</div>
+                          <img src={notice.imageUrl.replace('http://', 'https://')} alt={t('notices.imageAlt')} className="notice-img" />
+                          <div className="image-overlay-hint">{t('notices.hint')}</div>
                         </div>
                       )}
                     </div>
@@ -79,7 +81,7 @@ const NoticesBoard = () => {
                 ) : (
                   <div className="no-notices">
                     <AlertCircle size={24} />
-                    <p>Aucune actualité pour le moment.</p>
+                    <p>{t('notices.empty')}</p>
                   </div>
                 )}
               </div>
@@ -87,7 +89,7 @@ const NoticesBoard = () => {
           </div>
 
           {notices.length > 0 && (
-            <button onClick={() => scroll('right')} className="scroll-btn scroll-btn-right" title="Suivant">
+            <button onClick={() => scroll('right')} className="scroll-btn scroll-btn-right" title={t('notices.next')}>
               <ChevronRight size={24} />
             </button>
           )}

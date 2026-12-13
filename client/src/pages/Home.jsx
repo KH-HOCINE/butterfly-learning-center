@@ -4,9 +4,9 @@ import Header from '../components/Header';
 import NoticesBoard from '../components/NoticesBoard';
 import Reviews from '../components/Reviews';
 import Footer from '../components/Footer';
+import { useSettings } from '../context/SettingsContext';
 import eleveImage from '../assets/eleve.png'; 
 
-const HERO_TITLE = 'Apprenez, développez vos compétences, évoluez avec confiance';
 
 // Affiche le texte lettre par lettre, comme si on le tapait
 const useTypewriter = (text, speed = 55, startDelay = 400) => {
@@ -18,6 +18,7 @@ const useTypewriter = (text, speed = 55, startDelay = 400) => {
       setCount(text.length);
       return;
     }
+    setCount(0); // relance l'animation quand la langue change
     let interval;
     const start = setTimeout(() => {
       interval = setInterval(() => {
@@ -40,7 +41,9 @@ const useTypewriter = (text, speed = 55, startDelay = 400) => {
 };
 
 const Home = () => {
-  const typedCount = useTypewriter(HERO_TITLE);
+  const { t } = useSettings();
+  const heroTitle = t('hero.title');
+  const typedCount = useTypewriter(heroTitle);
   return (
     <div className="home-page">
       <Header />
@@ -49,19 +52,19 @@ const Home = () => {
         <div className="hero-container-split">
           <div className="hero-content">
             
-            <h1 className="typewriter-title" aria-label={HERO_TITLE}>
+            <h1 className="typewriter-title" aria-label={heroTitle}>
               {/* Texte invisible : réserve la place pour que la page ne bouge pas */}
-              <span className="typewriter-ghost" aria-hidden="true">{HERO_TITLE}</span>
+              <span className="typewriter-ghost" aria-hidden="true">{heroTitle}</span>
               <span className="typewriter-text" aria-hidden="true">
-                {HERO_TITLE.slice(0, typedCount)}
+                {heroTitle.slice(0, typedCount)}
                 <span className="typewriter-cursor" />
               </span>
             </h1>
-            <p>École de langues et de formations professionnelles pour enfants et adultes. Des programmes sur-mesure pour chaque étape de votre apprentissage.</p>
+            <p>{t('hero.text')}</p>
             <div className="hero-buttons">
-              <a href="#notices" className="cta-primary">Voir les annonces</a>
+              <a href="#notices" className="cta-primary">{t('hero.notices')}</a>
               {/* Utilisation de <Link> au lieu de <a> pour changer de page */}
-              <Link to="/about" className="cta-secondary">En savoir plus</Link>
+              <Link to="/about" className="cta-secondary">{t('hero.more')}</Link>
             </div>
           </div>
           

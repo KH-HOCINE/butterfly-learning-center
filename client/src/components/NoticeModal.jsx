@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Calendar, Tag } from 'lucide-react';
+import { useSettings } from '../context/SettingsContext';
 import './NoticeModal.css';
 
 const NoticeModal = ({ notice, onClose }) => {
+  const { t, tCategory, formatDate } = useSettings();
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -35,17 +37,17 @@ const NoticeModal = ({ notice, onClose }) => {
         aria-label={notice.title || category}
         onClick={(e) => e.stopPropagation()}
       >
-        <button ref={closeRef} type="button" className="notice-modal-close" onClick={onClose} aria-label="Fermer">
+        <button ref={closeRef} type="button" className="notice-modal-close" onClick={onClose} aria-label={t('modal.close')}>
           <X size={20} />
         </button>
 
         <div className="notice-modal-body">
         <div className="notice-modal-header">
           <span className="notice-modal-category">
-            <Tag size={14} /> {category}
+            <Tag size={14} /> {tCategory(category)}
           </span>
           <span className="notice-modal-date">
-            <Calendar size={14} /> {new Date(notice.createdAt).toLocaleDateString()}
+            <Calendar size={14} /> {formatDate(notice.createdAt)}
           </span>
         </div>
 
@@ -57,7 +59,7 @@ const NoticeModal = ({ notice, onClose }) => {
           <div className="notice-modal-media">
           <img
             src={notice.imageUrl.replace('http://', 'https://')}
-            alt={notice.title || 'Illustration de l\'annonce'}
+            alt={notice.title || t('modal.imageAlt')}
             className="notice-modal-img"
           />
           </div>
